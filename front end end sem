@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Feature Branching and Merge Conflict Resolution</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            color: #333;
+        }
+        h1, h2 {
+            color: #0056b3;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 5px;
+            margin-top: 20px;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border: 1px solid #ddd;
+            overflow-x: auto;
+            border-radius: 4px;
+        }
+        .step {
+            margin-bottom: 15px;
+        }
+        .step strong {
+            color: #28a745;
+        }
+        .note {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 10px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Feature Branching and Merge Conflict Resolution with Git 💻</h1>
+
+    <p>This outlines the typical workflow for adding new features using separate branches, merging them into the main branch, and resolving potential merge conflicts, as described in your prompt.</p>
+
+    <div class="step">
+        <h2>1. Create Separate Feature Branches</h2>
+        <p>You need to create two new branches, one for the "Course Registration" feature and one for the "Event Calendar" feature, based on your main branch (often named <code>main</code> or <code>master</code>).</p>
+        <p><strong>Commands:</strong></p>
+        <pre>
+git checkout main
+git branch feature-course
+git branch feature-event
+
+# Optional: Switch to the main branch again if needed
+git checkout main
+        </pre>
+        <div class="note">
+            <strong>Note:</strong> You can combine the creation and switching into one command:
+            <pre>
+git checkout -b feature-course
+            </pre>
+            Then commit your course registration changes, switch back to <code>main</code>, and repeat for <code>feature-event</code>.
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>2. Implement Features and Commit</h2>
+        <p>Implement the "Course Registration" feature in the <code>feature-course</code> branch and the "Event Calendar" feature in the <code>feature-event</code> branch. After implementation, stage the changes and commit them.</p>
+
+        <h3>Feature 1: Course Registration</h3>
+        <pre>
+git checkout feature-course
+# Add and modify files for Course Registration (e.g., add 'course_registration.html')
+git add .
+git commit -m "Implement Course Registration feature"
+        </pre>
+
+        <h3>Feature 2: Event Calendar</h3>
+        <pre>
+git checkout main
+git checkout feature-event
+# Add and modify files for Event Calendar (e.g., modify 'nav_bar.html' and add 'event_calendar.js')
+git add .
+git commit -m "Implement Event Calendar feature"
+        </pre>
+    </div>
+
+    <div class="step">
+        <h2>3. Merge Both Branches into Main</h2>
+        <p>Switch back to the <code>main</code> branch and merge the feature branches sequentially. This is where merge conflicts are likely to occur if both branches modified the same part of the same file.</p>
+        <p><strong>Commands:</strong></p>
+        <pre>
+git checkout main
+
+# Merge the first feature
+git merge feature-course
+        </pre>
+        <p>If the first merge is successful (a *Fast-Forward* merge or a *Recursive* merge with no conflicts), proceed to the second:</p>
+        <pre>
+# Merge the second feature
+git merge feature-event
+        </pre>
+    </div>
+
+    <div class="step">
+        <h2>4. Resolve Merge Conflicts and Final Commit 💥</h2>
+        <p>If the second (or first) <code>git merge</code> command results in conflicts, Git will pause the merge and inform you which files have conflicts.</p>
+
+        <h3>Conflict Resolution Steps:</h3>
+        <ol>
+            <li><strong>Identify Conflicts:</strong> Git will list the files. Open these files. They will contain markers like <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> indicating the conflicting sections.</li>
+            <li><strong>Edit Files:</strong> Manually edit the conflicted files. Decide which version of the code to keep (or combine both) and delete the conflict markers.</li>
+            <li><strong>Stage Changes:</strong> Once all conflicts are resolved in a file, stage the resolved file:
+                <pre>git add &lt;conflicted-file-name&gt;</pre>
+            </li>
+            <li><strong>Complete Merge (Final Commit):</strong> After staging all resolved files, complete the merge with a commit. Git will often provide a default commit message summarizing the merge; you can usually accept it.
+                <pre>git commit</pre>
+            </li>
+        </ol>
+        <p><strong>The Final State:</strong> The <code>main</code> branch now contains both "Course Registration" and "Event Calendar" features, and all conflicts have been resolved and committed.</p>
+    </div>
+
+    <p>This process ensures that new features are developed in isolation and integrated into the main codebase in a controlled manner.</p>
+    
+</body>
+</html>
